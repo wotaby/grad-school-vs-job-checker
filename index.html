@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>院進 vs 就職 損益分岐点チェッカー</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>大学院進学 vs 学部卒就職「生涯手取り・学費・JASSO業績免除＆扶養トラップ」損益分岐点チェッカー</h1>
+<p class="badge">全プリセット：参考目安（2026年12月時点）／手入力で上書き可</p>
+<section><h2>大学・学費</h2>
+<label>大学区分<select id="univ"><option value="national">国立（標準額）</option><option value="private">私立（参考目安）</option><option value="custom">カスタム</option></select></label>
+<label>カスタム 修士2年間の学費合計（円）<input id="customMasterTuition" type="number" min="0"></label>
+<label>カスタム 博士3年間の学費合計（円）<input id="customDoctorTuition" type="number" min="0"></label>
+<label>授業料免除率（%）<span class="badge">参考目安（2026年12月時点）</span><select id="waiverPct"><option value="0">0</option><option value="50">50</option><option value="100">100</option></select></label>
+<label>現在の年齢（歳）<input id="age" type="number" min="0"></label></section>
+<section><h2>奨学金・博士支援</h2>
+<label>修士JASSO第一種 月額<select id="masterJasso"><option value="0">借りない</option><option value="50000">5万円</option><option value="88000">8.8万円</option></select></label>
+<label>修士 業績免除想定<select id="masterExempt"><option value="none">なし</option><option value="half">半額</option><option value="full">全額</option></select></label>
+<label>博士支援ルート<select id="doctorRoute"><option value="none">なし</option><option value="jasso_only">JASSO第一種のみ</option><option value="spring">JST SPRING</option><option value="jsps_dc">学振DC</option></select></label>
+<label>博士JASSO第一種 月額<select id="doctorJasso"><option value="80000">8万円</option><option value="122000">12.2万円</option></select></label>
+<label class="chk"><input id="doctorJassoConcurrent" type="checkbox"> 博士JASSO第一種を併用する（D1借入→SPRING採択など）</label>
+<label>TA/RA・バイト収入（万円/年）<input id="taMan" type="number" min="0"></label></section>
+<section><h2>就業・賃金・機会費用</h2>
+<label>賞与月数（ヶ月/年）<span class="badge">参考目安（2026年12月時点）</span><input id="bonusMonths" type="number" min="0" step="0.1"></label>
+<label>概算手取り率（%）<span class="badge">参考目安（2026年12月時点）</span><input id="takeHomePct" type="number" min="0" max="100"></label>
+<label>先行期間の余裕資金 年利（%）<input id="rateOfReturnPct" type="number" min="0" step="0.1"></label>
+<label>賃金カーブ倍率（1.0=厚労省 令和7年 男女計）<input id="wageMultiplier" type="number" min="0" step="0.05"></label></section>
+<section class="result"><h2>結果（60歳時点の累積純資産）</h2>
+<dl><dt>学部卒（22歳就業）</dt><dd id="wA"></dd><dt>修士卒（24歳就業）</dt><dd id="wB"></dd><dt>博士卒（27歳就業）</dt><dd id="wC"></dd>
+<dt>判定</dt><dd id="best"></dd><dt>損益分岐</dt><dd id="breakeven"></dd></dl>
+<p id="opp"></p><h3>トラップアラート</h3><ul id="alerts"></ul>
+<button id="copyBtn" type="button">確認チェックリストをコピー</button> <span id="copyMsg"></span>
+<textarea id="copyOut" hidden rows="8" readonly></textarea></section>
+<footer><p>免責：統計は過去調査の平均値であり、実際の生涯賃金は業界・企業規模・キャリアにより異なります。税・社会保険・奨学金制度は年度や大学で変わるため、公式情報で最終確認してください。</p></footer>
+</main><script src="app.js"></script></body></html>
